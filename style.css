@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+:root {--ink:#0F1B33; --muted:#64748B; --line:#E4E8F0; --brand:#3257D6; --shadow:0 1px 2px rgba(15,27,51,.05),0 6px 20px rgba(15,27,51,.05);}
+html, body, .stApp, h1, h2, h3, p, label, input, button {font-family:'Manrope',sans-serif;}
+.block-container {max-width:1440px; padding:3.5rem clamp(1rem,3vw,2.5rem) 3rem;}
+
+/* Headers */
+.hero {border-bottom:1px solid var(--line); padding-bottom:16px; margin-bottom:6px;}
+.hero small {color:var(--brand); font-weight:700; font-size:.78rem;}
+.hero h1 {font-size:clamp(1.5rem,2.6vw,2rem); font-weight:800; letter-spacing:-.025em; padding:2px 0; color:var(--ink);}
+.hero p {color:var(--muted); margin:0;}
+.section {margin:22px 0 4px; padding-left:12px; border-left:3px solid var(--brand);}
+.section b {display:block; font-size:1.05rem; color:var(--ink);}
+.section span {font-size:.84rem; color:var(--muted);}
+.chips {display:flex; flex-wrap:wrap; gap:8px; margin-bottom:4px;}
+.chips span {background:#fff; border:1px solid var(--line); border-radius:99px; padding:4px 12px; font-size:.78rem; color:var(--muted); font-weight:600;}
+
+/* KPI cards */
+.kpis {display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:14px; margin:10px 0 4px;}
+.kpi {background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; box-shadow:var(--shadow); transition:transform .18s, box-shadow .18s, border-color .18s;}
+.kpi:hover {transform:translateY(-3px); border-color:var(--accent); box-shadow:0 10px 28px rgba(15,27,51,.1);}
+.kpi i {display:grid; place-items:center; width:34px; height:34px; border-radius:10px; font-style:normal; font-weight:800; color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,white); margin-bottom:14px;}
+.kpi span {display:block; color:var(--muted); font-size:.82rem; font-weight:600;}
+.kpi b {display:block; font-size:1.7rem; font-weight:800; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums;}
+.kpi small {color:var(--muted); font-size:.75rem;}
+
+/* Charts, tables, insights */
+[data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); overflow:hidden; transition:box-shadow .18s;}
+[data-testid="stPlotlyChart"]:hover {box-shadow:0 10px 28px rgba(15,27,51,.09);}
+.insight {display:flex; gap:14px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:10px; box-shadow:var(--shadow); transition:border-color .18s;}
+.insight:hover {border-color:var(--brand);}
+.insight em {font-style:normal; font-weight:800; color:var(--brand);}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {background:#0F1B33;}
+section[data-testid="stSidebar"] :is(h2,h3,p,label,span) {color:#D7DEEC;}
+.brand b {display:block; color:#fff; font-size:1.15rem; font-weight:800;}
+.brand small, .side-title {color:#8796B5; font-size:.78rem; font-weight:700;}
+.side-title {margin-top:10px; border-top:1px solid #25334F; padding-top:16px;}
+section[data-testid="stSidebar"] [role="radiogroup"] {gap:3px; width:100%;}
+section[data-testid="stSidebar"] [role="radiogroup"] label {width:100%; margin:0; padding:8px 12px; border-radius:9px; transition:background .16s;}
+section[data-testid="stSidebar"] [role="radiogroup"] label > div:first-child:not(:has(p)) {display:none;}
+section[data-testid="stSidebar"] [role="radiogroup"] label:hover {background:#1A2947;}
+section[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {background:var(--brand);}
+section[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) :is(p,span) {color:#fff; font-weight:700;}
+
+/* Filters */
+section[data-testid="stSidebar"] :is([data-baseweb="select"] > div, [data-baseweb="input"]) {background:#18264A; border-color:#31436A; border-radius:9px;}
+section[data-testid="stSidebar"] input {color:#fff; -webkit-text-fill-color:#fff;}
+section[data-testid="stSidebar"] [data-baseweb="tag"] {background:var(--brand); border-radius:6px;}
+section[data-testid="stSidebar"] button {background:transparent; border:1px solid #3A4D78; border-radius:9px; transition:background .16s;}
+section[data-testid="stSidebar"] button:hover {background:#1A2947; border-color:#7C97E8;}
+
+@media (max-width:1100px) {
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"] {flex-wrap:wrap;}
+  [data-testid="stMain"] [data-testid="stColumn"] {min-width:100%;}
+}
+@media (prefers-reduced-motion:reduce) {* {transition:none!important;} .kpi:hover {transform:none;}}

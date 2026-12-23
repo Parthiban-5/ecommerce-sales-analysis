@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap');
+html, body, .stApp, h1, h2, h3, p, label, input, button {font-family:'Manrope',sans-serif;}
+.block-container {padding:3.5rem 2rem 2rem; max-width:1400px;}
+h1 {font-size:1.9rem!important; font-weight:800!important; letter-spacing:-.02em;}
+h3 {font-size:1.05rem!important; font-weight:600!important;}
+section[data-testid="stSidebar"] {background:#14213D;}
+section[data-testid="stSidebar"] :is(h2,h3,p,label,span) {color:#E8EDF7;}
+section[data-testid="stSidebar"] [data-baseweb="input"] input {color:#14213D;}
+section[data-testid="stSidebar"] button {background:#24355C; border:1px solid #3B4F7D;}
+.kpis {display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:14px; margin:.5rem 0 1.2rem;}
+.kpi {background:#fff; border-radius:12px; padding:18px; border-top:3px solid #2456E6; box-shadow:0 4px 16px rgba(20,33,61,.07);}
+.kpi span {color:#5B6782; font-size:.82rem; font-weight:600;}
+.kpi b {display:block; font-size:1.6rem; font-weight:800; font-variant-numeric:tabular-nums;}
+[data-testid="stPlotlyChart"] {background:#fff; border-radius:12px; box-shadow:0 4px 16px rgba(20,33,61,.06); overflow:hidden;}
+.insight {background:#fff; border-left:4px solid #2456E6; border-radius:8px; padding:14px 18px; margin-bottom:10px;}
